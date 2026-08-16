@@ -20,7 +20,7 @@ function addToCart(id, name, price, img) {
     alert('Ajouté au panier !');
 }
 
-// Load Categories
+// Load Categories - SECURE VERSION
 async function loadCategories() {
     const res = await fetch(CAT_URL);
     const data = await res.json();
@@ -28,28 +28,77 @@ async function loadCategories() {
     const cats = data.results || data;
     
     cats.forEach(cat => {
-        list.innerHTML += `<li class="nav-item"><a class="nav-link" href="#">${cat.name}</a></li>`;
+        const li = document.createElement('li');
+        li.className = 'nav-item';
+        
+        const a = document.createElement('a');
+        a.className = 'nav-link';
+        a.href = '#';
+        a.textContent = cat.name; // Safe - no HTML injection
+        
+        li.appendChild(a);
+        list.appendChild(li);
     });
 }
 
-// Load Products
+// Load Products - SECURE VERSION
 async function loadProducts() {
     const res = await fetch(PROD_URL);
     const data = await res.json();
     const grid = document.getElementById('products-grid');
 
     data.results.forEach(p => {
-        grid.innerHTML += `
-            <div class="col-md-3 mb-4">
-                <div class="card product-card h-100">
-                    <img src="${p.image_url || 'https://via.placeholder.com/300'}" class="card-img-top" alt="${p.name}">
-                    <div class="card-body">
-                        <h6 class="card-title small">${p.name}</h6>
-                        <p class="fw-bold text-dark mb-2">${p.price} DH</p>
-                        <button class="btn btn-warning btn-sm w-100" onclick="addToCart(${p.id}, '${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.image_url}')">Add to Cart</button>
-                    </div>
-                </div>
-            </div>`;
+        const col = document.createElement('div');
+        col.className = 'col-md-3 mb-4';
+        
+        const card = document.createElement('div');
+        card.className = 'card product-card h-100';
+        
+        const img = document.createElement('img');
+        img.src = p.image_url || 'https://via.placeholder.com/300';
+        img.className = 'card-img-top';
+        img.alt = p.name;
+        
+        const cardBody = document.createElement('div');
+        cardBody.className = 'card-body';
+        
+        const title = document.createElement('h6');
+        title.className = 'card-title small';
+        title.textContent = p.name;
+        
+        const price = document.createElement('p');
+        price.className = 'fw-bold text-dark mb-2';
+        price.textContent = `${p.price} DH`;
+        
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-warning btn-sm w-100';
+        btn.textContent = 'Add to Cart';
+        
+        // Store data as attributes (safe)
+        btn.dataset.id = p.id;
+        btn.dataset.name = p.name;
+        btn.dataset.price = p.price;
+        btn.dataset.img = p.image_url || 'https://via.placeholder.com/300';
+        
+        // Event listener instead of inline onclick
+        btn.addEventListener('click', function() {
+            addToCart(
+                this.dataset.id,
+                this.dataset.name,
+                this.dataset.price,
+                this.dataset.img
+            );
+        });
+        
+        cardBody.appendChild(title);
+        cardBody.appendChild(price);
+        cardBody.appendChild(btn);
+        
+        card.appendChild(img);
+        card.appendChild(cardBody);
+        
+        col.appendChild(card);
+        grid.appendChild(col);
     });
 }
 

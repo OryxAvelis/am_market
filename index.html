@@ -135,6 +135,7 @@
             justify-content: center;
             padding: 6px;
             border-radius: 10px;
+            text-decoration: none;
         }
 
         .side-link svg {
@@ -180,7 +181,6 @@
             padding: 6px 20px;
             font-size: 11px;
             font-weight: 500;
-            letter-spacing: 0.5px;
         }
 
         .top-bar span {
@@ -233,7 +233,7 @@
             height: 40px;
             border: 1.5px solid var(--border);
             border-radius: 50px;
-            padding: 0 20px 0 44px;
+            padding: 0 50px 0 44px;
             font-family: 'Inter', sans-serif;
             font-size: 13px;
             outline: none;
@@ -244,9 +244,10 @@
         .search-bar input:focus {
             border-color: var(--orange);
             background: var(--w);
+            box-shadow: 0 0 0 3px rgba(255, 109, 0, 0.1);
         }
 
-        .search-bar svg {
+        .search-bar svg.search-icon {
             position: absolute;
             left: 16px;
             top: 50%;
@@ -254,6 +255,33 @@
             color: #999;
             width: 16px;
             height: 16px;
+            pointer-events: none;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--b);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-btn:hover {
+            background: var(--orange);
+        }
+
+        .search-btn svg {
+            width: 14px;
+            height: 14px;
+            color: var(--w);
         }
 
         .nav-icons {
@@ -272,6 +300,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            text-decoration: none;
         }
 
         .nav-icon-btn:hover {
@@ -317,17 +346,17 @@
             pointer-events: none;
             z-index: 0;
             opacity: 0.3;
-            animation: drift 20s ease-in-out infinite alternate;
+            animation: drift 18s ease-in-out infinite alternate;
         }
 
         .wave-2 {
             opacity: 0.2;
-            animation-duration: 30s;
+            animation-duration: 27s;
         }
 
         .wave-3 {
             opacity: 0.1;
-            animation-duration: 40s;
+            animation-duration: 36s;
         }
 
         @keyframes drift {
@@ -338,39 +367,6 @@
             100% {
                 transform: translateX(-50%);
             }
-        }
-
-        .showcase-header {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .showcase-header .tag {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(5px);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-            display: inline-block;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-        }
-
-        .showcase-header h2 {
-            font-size: 36px;
-            color: var(--w);
-            margin-bottom: 8px;
-            letter-spacing: -1px;
-        }
-
-        .showcase-header p {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 15px;
         }
 
         .showcase-viewport {
@@ -400,6 +396,10 @@
             z-index: 1;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
         }
 
         .showcase-card:hover {
@@ -441,9 +441,37 @@
             z-index: 2;
         }
 
+        .wishlist-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            background: var(--w);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.2s;
+            color: #ccc;
+            border: none;
+        }
+
+        .wishlist-btn:hover {
+            color: var(--r);
+            transform: scale(1.1);
+        }
+
         .sc-info {
             padding: 16px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
         }
 
         .sc-cat {
@@ -587,11 +615,7 @@
             justify-content: center;
             color: var(--orange);
             flex-shrink: 0;
-        }
-
-        .category-icon svg {
-            width: 20px;
-            height: 20px;
+            font-size: 20px;
         }
 
         .cat-text h5 {
@@ -650,11 +674,6 @@
             flex-shrink: 0;
         }
 
-        .service-icon svg {
-            width: 20px;
-            height: 20px;
-        }
-
         .service-text h5 {
             font-size: 14px;
             margin-bottom: 2px;
@@ -692,26 +711,16 @@
             font-size: 13px;
             margin-bottom: 18px;
             max-width: 300px;
-            line-height: 1.6;
         }
 
         .footer-col ul {
             list-style: none;
         }
 
-        .footer-col ul li {
-            margin-bottom: 10px;
-        }
-
         .footer-col ul li a {
             color: rgba(255, 255, 255, 0.6);
             text-decoration: none;
             font-size: 13px;
-            transition: color 0.2s;
-        }
-
-        .footer-col ul li a:hover {
-            color: var(--orange);
         }
 
         .footer-logo {
@@ -725,90 +734,6 @@
             width: 30px;
             height: 30px;
             color: var(--orange);
-        }
-
-        .footer-logo h2 {
-            color: var(--w);
-            font-size: 20px;
-        }
-
-        .footer-logo span {
-            color: var(--orange);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 10px;
-            margin-top: 18px;
-        }
-
-        .social-links a {
-            width: 36px;
-            height: 36px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--w);
-            transition: all 0.3s;
-        }
-
-        .social-links a:hover {
-            background: var(--orange);
-            transform: translateY(-3px);
-        }
-
-        .social-links svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .newsletter-form {
-            display: flex;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .newsletter-form input {
-            flex: 1;
-            height: 42px;
-            border: 1.5px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50px;
-            padding: 0 18px;
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            outline: none;
-            transition: all 0.3s ease;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--w);
-        }
-
-        .newsletter-form input::placeholder {
-            color: rgba(255, 255, 255, 0.4);
-        }
-
-        .newsletter-form input:focus {
-            border-color: var(--orange);
-        }
-
-        .newsletter-form button {
-            background: var(--orange);
-            color: var(--w);
-            border: none;
-            padding: 0 20px;
-            height: 42px;
-            border-radius: 50px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .newsletter-form button:hover {
-            background: var(--orange-dark);
-            transform: translateY(-2px);
         }
 
         .footer-bottom {
@@ -828,36 +753,14 @@
             font-size: 12px;
         }
 
-        .payment-icons {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .payment-icon {
-            height: 28px;
-            width: auto;
-            background: var(--w);
-            border-radius: 4px;
-            padding: 3px 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .payment-icon svg {
-            height: 100%;
-            width: auto;
-        }
-
         .cart-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
             z-index: 2000;
             opacity: 0;
             visibility: hidden;
@@ -875,9 +778,9 @@
             right: 0;
             width: 420px;
             height: 100%;
-            background: var(--w);
+            background: linear-gradient(180deg, #ffffff 0%, #fffbf5 100%);
             z-index: 3000;
-            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+            box-shadow: -15px 0 50px rgba(0, 0, 0, 0.15);
             transform: translateX(100%);
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             display: flex;
@@ -894,10 +797,21 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            background: var(--w);
         }
 
         .cart-header h3 {
             font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--b);
+        }
+
+        .cart-header h3 span {
+            font-size: 14px;
+            color: var(--orange);
+            font-weight: 700;
         }
 
         .close-cart {
@@ -911,44 +825,231 @@
             align-items: center;
             justify-content: center;
             transition: all 0.2s;
+            color: var(--b);
         }
 
         .close-cart:hover {
-            background: #e0e0e0;
+            background: var(--b);
+            color: var(--w);
             transform: rotate(90deg);
         }
 
         .cart-items {
             flex: 1;
-            padding: 20px 24px;
+            padding: 20px 16px;
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .empty-cart-state {
+            flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
+            height: 100%;
         }
 
-        .empty-cart svg {
-            width: 50px;
-            height: 50px;
+        .empty-cart-state svg {
+            width: 60px;
+            height: 60px;
             color: #ccc;
             margin-bottom: 18px;
         }
 
-        .empty-cart h4 {
-            font-size: 16px;
+        .empty-cart-state h4 {
+            font-size: 18px;
             margin-bottom: 6px;
+            color: var(--b);
         }
 
-        .empty-cart p {
+        .empty-cart-state p {
             color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+            max-width: 250px;
+        }
+
+        .empty-cart-btn {
+            background: var(--b);
+            color: var(--w);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
             font-size: 13px;
-            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .empty-cart-btn:hover {
+            background: var(--orange);
+            transform: translateY(-2px);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            padding: 15px;
+            background: var(--w);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cart-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--orange);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: bottom;
+        }
+
+        .cart-item:hover {
+            border-color: rgba(255, 109, 0, 0.3);
+            box-shadow: 0 10px 25px rgba(255, 109, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .cart-item:hover::before {
+            transform: scaleY(1);
+            transform-origin: top;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            background: var(--light-gray);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-img img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-item:hover .cart-item-img img {
+            transform: scale(1.1);
+        }
+
+        .cart-item-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cart-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .cart-item-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--b);
+            line-height: 1.4;
+            padding-right: 8px;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #bbb;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        .remove-btn:hover {
+            color: var(--r);
+            background: rgba(255, 0, 0, 0.08);
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        .cart-item-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .mini-qty-selector {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--w);
+        }
+
+        .mini-qty-btn {
+            background: var(--light-gray);
+            border: none;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--b);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mini-qty-btn:hover {
+            background: var(--orange);
+            color: var(--w);
+        }
+
+        .mini-qty-input {
+            width: 30px;
+            height: 28px;
+            border: none;
+            text-align: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--b);
+            outline: none;
+            background: var(--w);
+        }
+
+        .cart-item-price {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--b);
         }
 
         .cart-footer {
-            padding: 20px 24px;
+            padding: 24px;
             border-top: 1px solid var(--border);
             background: var(--w);
         }
@@ -956,28 +1057,72 @@
         .cart-total-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 16px;
-            font-size: 15px;
+            margin-top: 12px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            align-items: center;
+        }
+
+        .cart-total-row span {
+            font-weight: 600;
+            color: var(--text-muted);
         }
 
         .cart-total-row strong {
-            font-size: 20px;
+            font-size: 24px;
             font-family: 'Space Grotesk', sans-serif;
+            color: var(--orange);
         }
 
         .btn-checkout {
             width: 100%;
-            padding: 14px;
-            background: var(--light-gray);
-            color: var(--text-muted);
+            padding: 16px;
+            background: linear-gradient(135deg, #FF6D00 0%, #E65100 100%);
+            color: var(--w);
             border: none;
             border-radius: 50px;
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 700;
             text-transform: uppercase;
-            cursor: not-allowed;
+            cursor: pointer;
             transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(255, 109, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .btn-checkout::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .btn-checkout:hover::before {
+            left: 100%;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(255, 109, 0, 0.4);
+        }
+
+        .btn-checkout.disabled {
+            background: var(--light-gray);
+            color: var(--text-muted);
+            box-shadow: none;
+            cursor: not-allowed;
+            pointer-events: none;
         }
 
         @media (max-width: 1024px) {
@@ -1022,10 +1167,6 @@
                 order: 3;
                 max-width: 100%;
                 width: 100%;
-            }
-
-            .showcase-header h2 {
-                font-size: 26px;
             }
 
             .showcase-wrapper {
@@ -1085,7 +1226,6 @@
 
 <body>
 
-    <!-- PROGRESS CIRCLE -->
     <div class="floating-progress-circle">
         <svg viewBox="0 0 120 120">
             <circle class="progress-bg-circle" cx="60" cy="60" r="50" />
@@ -1095,108 +1235,98 @@
         </svg>
     </div>
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="sidebar-top">
-            <a href="#" class="side-logo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
+            <a href="index.html" class="side-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
                     <circle cx="9" cy="20" r="1.5" />
                     <circle cx="18" cy="20" r="1.5" />
                     <path d="M2 2h3.2l2.8 13.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L23 6H6" />
-                </svg>
-            </a>
-            <a href="index.html" class="side-link active" title="Home">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                </svg></a>
+            <a href="index.html" class="side-link active" title="Home"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                     <polyline points="9 22 9 12 15 12 15 22" />
-                </svg>
-            </a>
-            <a href="#" class="side-link" title="Categories">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                </svg></a>
+            <a href="categories.html" class="side-link" title="Categories"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
                     <rect x="3" y="3" width="7" height="7" />
                     <rect x="14" y="3" width="7" height="7" />
                     <rect x="14" y="14" width="7" height="7" />
                     <rect x="3" y="14" width="7" height="7" />
-                </svg>
-            </a>
-            <a href="#" class="side-link" title="Search">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                </svg></a>
+            <a href="#" class="side-link" title="Search" id="searchBtnSide"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8" />
                     <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-            </a>
-            <a href="#" class="side-link" title="Wishlist">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                </svg></a>
+            <a href="wishlist.html" class="side-link" title="Wishlist"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
                     <path
                         d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-            </a>
-            <a href="#" class="side-link" id="openCartBtnSide" title="Cart">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                </svg></a>
+            <a href="#" class="side-link" id="openCartBtnSide" title="Cart"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
                     <circle cx="9" cy="21" r="1" />
                     <circle cx="20" cy="21" r="1" />
                     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-                </svg>
-            </a>
+                </svg></a>
         </div>
-        <div class="sidebar-bottom">
-            <a href="login.html" class="side-link" title="Profile">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <div class="sidebar-bottom"><a href="login.html" class="side-link" title="Profile"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                     <circle cx="12" cy="7" r="4" />
-                </svg>
-            </a>
-        </div>
+                </svg></a></div>
     </aside>
 
-    <!-- MAIN WRAPPER -->
     <div class="main-wrapper">
         <header class="header">
             <div class="top-bar">Free delivery for orders over 500 DH across Morocco! <span>Shop Now</span></div>
             <div class="nav-container">
-                <a href="index.html" class="logo">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
+                <a href="index.html" class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
                         <circle cx="9" cy="20" r="1.5" />
                         <circle cx="18" cy="20" r="1.5" />
                         <path d="M2 2h3.2l2.8 13.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L23 6H6" />
                     </svg>
                     <h1>AM <span>MARKET</span></h1>
                 </a>
+
                 <div class="search-bar">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="11" cy="11" r="8" />
                         <line x1="21" y1="21" x2="16.65" y2="16.65" />
                     </svg>
-                    <input type="text" placeholder="Search for household goods, kitchen, etc...">
-                </div>
-                <div class="nav-icons">
-                    <button class="nav-icon-btn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path
-                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    <input type="text" id="mainSearch" placeholder="Search for products...">
+                    <button class="search-btn" id="searchBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
                         </svg>
                     </button>
-                    <button class="nav-icon-btn" id="openCartBtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                </div>
+
+                <div class="nav-icons">
+                    <a href="wishlist.html" class="nav-icon-btn"><svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg></a>
+                    <a href="#" class="nav-icon-btn" id="openCartBtn"><svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
                             <circle cx="9" cy="21" r="1" />
                             <circle cx="20" cy="21" r="1" />
                             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-                        </svg>
-                        <span class="cart-badge" style="display: none;">0</span>
-                    </button>
-                    <a href="login.html" class="nav-icon-btn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        </svg><span class="cart-badge" style="display: none;">0</span></a>
+                    <a href="login.html" class="nav-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                             <circle cx="12" cy="7" r="4" />
-                        </svg>
-                    </a>
+                        </svg></a>
                 </div>
             </div>
         </header>
 
-        <!-- BEST SELLERS -->
         <section class="showcase-wrapper">
             <svg class="wave-layer wave-1" viewBox="0 0 1440 320" preserveAspectRatio="none">
                 <path fill="#ffffff"
@@ -1213,33 +1343,26 @@
                     d="M0,260 C400,360 1040,160 1440,260 L1440,320 L0,320 Z M1440,260 C1840,360 2480,160 2880,260 L2880,320 L1440,320 Z">
                 </path>
             </svg>
-            <div class="showcase-header">
-                <span class="tag">Top Rated</span>
-                <h2>Best Sellers This Week</h2>
-                <p>Discover the most loved items by our customers</p>
-            </div>
             <div class="showcase-viewport" id="showcaseViewport">
-                <div class="showcase-track" id="showcaseTrack"></div> <!-- JS Fills This -->
+                <div class="showcase-track" id="showcaseTrack"></div>
             </div>
         </section>
 
-        <!-- CATEGORIES -->
         <section class="section-block">
             <div class="section-header">
                 <div>
                     <h3>Shop by Categories</h3>
                     <p>Find exactly what your home needs</p>
                 </div>
-                <a href="#" class="view-all-link">View All Categories <svg width="16" height="16" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2.5">
+                <a href="categories.html" class="view-all-link">View All Categories <svg width="16" height="16"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <line x1="5" y1="12" x2="19" y2="12" />
                         <polyline points="12 5 19 12 12 19" />
                     </svg></a>
             </div>
-            <div class="categories-grid" id="categoriesGrid"></div> <!-- JS Fills This -->
+            <div class="categories-grid" id="categoriesGrid"></div>
         </section>
 
-        <!-- SERVICES -->
         <div class="services-strip">
             <div class="services-grid">
                 <div class="service-item">
@@ -1291,7 +1414,6 @@
             </div>
         </div>
 
-        <!-- FOOTER -->
         <footer class="footer">
             <div class="footer-content">
                 <div class="footer-col">
@@ -1304,183 +1426,301 @@
                         <h2>AM <span>MARKET</span></h2>
                     </div>
                     <p>Votre marketplace marocaine pour tous les produits du quotidien.</p>
-                    <div class="social-links">
-                        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                            </svg></a>
-                        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M23 9.71a8.5 8.5 0 0 1-.91 4.36 8.32 8.32 0 0 1-7.22 4.61 8.51 8.51 0 0 1-4.34-1.18L2 18.94l2.46-7.45A8.5 8.5 0 0 1 12 2a8.32 8.32 0 0 1 6 2.71 8.5 8.5 0 0 1 2 5z" />
-                            </svg></a>
-                        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12 2.16c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2 0 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07-3.2 0-3.58 0-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85 0-3.2 0-3.58.07-4.85.15-3.23 1.66-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33 0 7.05.07c-4.35.2-6.78 2.62-6.98 6.98C0 8.33 0 8.74 0 12c0 3.26 0 3.67.07 4.95.2 4.35 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07 3.26 0 3.67 0 4.95-.07 4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95 0-3.26 0-3.67-.07-4.95-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84M12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z" />
-                            </svg></a>
-                    </div>
                 </div>
                 <div class="footer-col">
                     <h4>Catégories</h4>
                     <ul>
-                        <li><a href="#">Alimentation</a></li>
-                        <li><a href="#">Boissons</a></li>
-                        <li><a href="#">Hygiène</a></li>
-                        <li><a href="#">Maison</a></li>
+                        <li><a href="category.html?category=1813">Alimentation</a></li>
+                        <li><a href="category.html?category=1814">Boissons</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Aide & Informations</h4>
+                    <h4>Aide</h4>
                     <ul>
-                        <li><a href="#">À propos de nous</a></li>
-                        <li><a href="#">Contactez-nous</a></li>
-                        <li><a href="#">FAQs</a></li>
-                        <li><a href="#">Livraison & Retours</a></li>
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Contact</a></li>
                     </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Newsletter</h4>
-                    <p>Subscribe to get updates on latest products and offers.</p>
-                    <form class="newsletter-form" onsubmit="event.preventDefault();"><input type="email"
-                            placeholder="Email address" required><button type="submit">S'abonner</button></form>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>© 2024 AM MARKET. Tous droits réservés.</p>
-                <div class="payment-icons">
-                    <div class="payment-icon"><svg viewBox="0 0 48 16" width="40" height="14">
-                            <path fill="#1434CB"
-                                d="M21.3 1.1l-2.9 13.6h-3.5L17.8 1.1zM35.4 10.3l1.9-5.2l1.1 5.2zM39.6 14.7H43L39.9 1.1h-3.1c-.7 0-1.3.4-1.5 1l-5.5 12.6h3.8l.8-2.1h4.7zM33.4 10.3c0-3.8-5.2-4-5.2-5.7c0-.5.5-1 1.6-1.1c.5 0 2 .1 3.4.9l.6-3.1c-.8-.3-1.9-.6-3.3-.6c-3.6 0-6.1 1.9-6.1 4.6c0 2 1.8 3.1 3.1 3.8c1.4.7 1.9 1.1 1.9 1.7c0 .9-1.1 1.3-2.2 1.4c-1.8 0-2.9-.5-3.8-.9l-.7 3.2c.9.4 2.4.7 4 .7c3.8 0 6.3-1.9 6.3-4.8M17.9 1.1l-5.9 13.6H8.1L5.2 3.7C5 2.8 4.8 2.5 4.1 2.1C2.9 1.5 1 1 0 .7L.1 1.1h5.6c.7 0 1.3.5 1.5 1.3l1.4 7.3l3.5-8.6z" />
-                        </svg></div>
-                    <div class="payment-icon"><svg viewBox="0 0 48 16" width="40" height="14">
-                            <circle cx="20" cy="8" r="7" fill="#EB001B" />
-                            <circle cx="28" cy="8" r="7" fill="#F79E1B" />
-                            <path
-                                d="M24 2.1c1.6 1.3 2.6 3.3 2.6 5.9s-1 4.6-2.6 5.9c-1.6-1.3-2.6-3.3-2.6-5.9s1-4.6 2.6-5.9"
-                                fill="#FF5F00" />
-                        </svg></div>
-                    <div class="payment-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#555"
-                            stroke-width="2">
-                            <rect x="2" y="6" width="20" height="12" rx="2" />
-                            <circle cx="12" cy="12" r="2" />
-                            <path d="M6 12h.01M18 12h.01" />
-                        </svg></div>
-                </div>
             </div>
         </footer>
     </div>
 
-    <!-- CART DRAWER -->
     <div class="cart-overlay" id="cartOverlay"></div>
     <aside class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
-            <h3>Your Cart</h3><button class="close-cart" id="closeCartBtn"><svg width="16" height="16"
-                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <h3>Your Cart <span id="cartCount">(0 items)</span></h3><button class="close-cart" id="closeCartBtn" aria-label="Close cart"><svg
+                    width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
                 </svg></button>
         </div>
-        <div class="cart-items"></div>
+        <div class="cart-items" id="cartItemsContainer"></div>
         <div class="cart-footer">
-            <div class="cart-total-row"><span>Subtotal</span><strong>0 DH</strong></div><button
-                class="btn-checkout">Proceed to Checkout</button>
+            <div class="cart-total-row"><span>Subtotal</span><strong id="cartSubtotal">0.00 DH</strong></div>
+            <a href="checkout.html" class="btn-checkout disabled" id="checkoutBtn">Proceed to Checkout <svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                </svg></a>
         </div>
     </aside>
 
     <script>
         const API_BASE = 'https://api.mmarket.ma/api';
-
         function getCart() { return JSON.parse(localStorage.getItem('am_cart')) || {}; }
         function saveCart(cart) { localStorage.setItem('am_cart', JSON.stringify(cart)); }
 
-        function updateCartUI() {
-            const cart = getCart();
-            const count = Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
-            const badges = document.querySelectorAll('.cart-badge');
-            badges.forEach(b => { b.innerText = count; b.style.display = count > 0 ? 'flex' : 'none'; });
-            const itemsContainer = document.querySelector('.cart-items');
-            const subtotalEl = document.querySelector('.cart-total-row strong');
-            const checkoutBtn = document.querySelector('.btn-checkout');
-            let total = 0;
+        function recalculateCart() {
+            const cart = getCart(); const items = Object.entries(cart); const count = items.reduce((sum, [id, item]) => sum + item.qty, 0); let subtotal = 0;
+            document.querySelectorAll('.cart-badge').forEach(b => { b.innerText = count; b.style.display = count > 0 ? 'flex' : 'none'; });
+            const countEl = document.getElementById('cartCount'); if (countEl) countEl.innerText = `(${count} items)`;
+            const itemsContainer = document.getElementById('cartItemsContainer'); const subtotalEl = document.getElementById('cartSubtotal'); const checkoutBtn = document.getElementById('checkoutBtn');
             if (count === 0) {
-                itemsContainer.innerHTML = `<div class="empty-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><h4>Your Cart is Empty</h4><p>Looks like you haven't added anything yet.</p></div>`;
+                itemsContainer.innerHTML = `<div class="empty-cart-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><h4>Your Cart is Empty</h4><p>Looks like you haven't added anything yet.</p><a href="categories.html" class="empty-cart-btn">Start Shopping</a></div>`;
+                checkoutBtn.classList.add('disabled');
             } else {
-                itemsContainer.innerHTML = '';
-                for (let [id, item] of Object.entries(cart)) {
-                    total += item.price * item.qty;
-                    itemsContainer.innerHTML += `<div style="display:flex; gap:12px; align-items:center; margin-bottom:15px; width:100%; text-align:left;"><img src="${item.img}" style="width:60px; height:60px; object-fit:contain; border-radius:8px; background:#f9f9f9;"><div style="flex:1;"><h6 style="font-size:13px; margin:0;">${item.name}</h6><p style="font-size:12px; color:#666; margin:2px 0;">${item.price} DH x ${item.qty}</p></div><strong style="font-size:14px;">${(item.price * item.qty).toFixed(2)} DH</strong></div>`;
+                checkoutBtn.classList.remove('disabled'); let html = '';
+                for (let [id, item] of items) {
+                    subtotal += item.price * item.qty;
+                    html += `<div class="cart-item" data-id="${id}"><div class="cart-item-img"><img src="${item.img || 'https://via.placeholder.com/150'}" alt="${item.name}"></div><div class="cart-item-details"><div class="cart-item-top"><span class="cart-item-title">${item.name}</span><button class="remove-btn" aria-label="Remove ${item.name} from cart" onclick="removeItem('${id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button></div><div class="cart-item-bottom"><div class="mini-qty-selector"><button class="mini-qty-btn" aria-label="Decrease quantity" onclick="updateQty('${id}', -1)">-</button><input type="text" class="mini-qty-input" value="${item.qty}" readonly aria-label="Quantity"><button class="mini-qty-btn" aria-label="Increase quantity" onclick="updateQty('${id}', 1)">+</button></div><div><div class="cart-item-price">${(item.price * item.qty).toFixed(2)} DH</div></div></div></div></div>`;
                 }
+                itemsContainer.innerHTML = html;
             }
-            subtotalEl.innerText = total.toFixed(2) + ' DH';
-            if (count > 0) { checkoutBtn.style.background = '#000'; checkoutBtn.style.color = '#fff'; checkoutBtn.style.cursor = 'pointer'; }
-            else { checkoutBtn.style.background = '#f9f9f9'; checkoutBtn.style.color = '#666'; checkoutBtn.style.cursor = 'not-allowed'; }
+            subtotalEl.innerText = subtotal.toFixed(2) + ' DH';
         }
+
+        window.updateQty = function (id, change) { let cart = getCart(); if (cart[id]) { cart[id].qty += change; if (cart[id].qty < 1) cart[id].qty = 1; saveCart(cart); recalculateCart(); } }
+        window.removeItem = function (id) { let cart = getCart(); const itemEl = document.querySelector(`.cart-item[data-id="${id}"]`); if (itemEl) { itemEl.style.opacity = '0'; itemEl.style.transform = 'translateX(20px)'; itemEl.style.transition = 'all 0.3s ease'; setTimeout(() => { delete cart[id]; saveCart(cart); recalculateCart(); }, 300); } else { delete cart[id]; saveCart(cart); recalculateCart(); } }
 
         window.addToCart = function (id, name, price, img) {
             let cart = getCart();
             if (cart[id]) { cart[id].qty++; } else { cart[id] = { name, price, img, qty: 1 }; }
             saveCart(cart);
-            updateCartUI();
+            recalculateCart();
             const btn = event.currentTarget;
-            btn.innerText = 'Added ✓'; btn.style.background = '#28a745';
-            setTimeout(() => { btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Add to Cart`; btn.style.background = '#000'; }, 1000);
+            btn.innerText = 'Added ✓';
+            btn.style.background = '#28a745';
+            setTimeout(() => {
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Add to Cart`;
+                btn.style.background = '';
+            }, 1000);
         }
 
+        // ==========================================
+        // WISHLIST FUNCTIONALITY
+        // ==========================================
+        function getWishlist() { return JSON.parse(localStorage.getItem('am_wishlist')) || {}; }
+        function saveWishlist(wishlist) { localStorage.setItem('am_wishlist', JSON.stringify(wishlist)); }
+
+        window.toggleWishlist = function (id, name, price, img, btn) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            let wishlist = getWishlist();
+            const svg = btn.querySelector('svg');
+
+            if (wishlist[id]) {
+                delete wishlist[id];
+                svg.setAttribute('fill', 'none');
+                svg.style.color = '#ccc';
+            } else {
+                wishlist[id] = { name, price, img };
+                svg.setAttribute('fill', '#ff0000');
+                svg.style.color = '#ff0000';
+            }
+            saveWishlist(wishlist);
+        }
+
+        // ==========================================
+        // SEARCH FUNCTIONALITY
+        // ==========================================
+        function handleSearch() {
+            const query = document.getElementById('mainSearch').value.trim();
+            if (query.length > 0) {
+                window.location.href = `category.html?search=${encodeURIComponent(query)}`;
+            }
+        }
+        document.getElementById('mainSearch').addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleSearch(); } });
+        document.getElementById('searchBtn').addEventListener('click', handleSearch);
+        document.getElementById('searchBtnSide').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('mainSearch').focus(); });
+
+        // ==========================================
+        // LOAD BEST SELLERS & CATEGORIES
+        // ==========================================
         async function loadBestSellers() {
-            const res1 = await fetch(`${API_BASE}/products/?include_descendants=true&page=1`);
-            const data1 = await res1.json();
-            const allProducts = data1.results;
-            const shuffled = allProducts.sort(() => 0.5 - Math.random()).slice(0, 5);
-            const track = document.getElementById('showcaseTrack');
-            track.innerHTML = '';
-            shuffled.forEach(p => {
-                const discount = Math.floor(Math.random() * 25) + 5;
-                const originalPrice = (p.price / (1 - discount / 100)).toFixed(0);
-                track.innerHTML += `<div class="showcase-card"><div class="sc-img-wrapper"><span class="sc-badge">-${discount}%</span><img src="${p.image_url || 'https://via.placeholder.com/300'}" alt="${p.name}"></div><div class="sc-info"><span class="sc-cat">${p.category_name || 'Market'}</span><h4>${p.name}</h4><div class="sc-price">${p.price} DH <span>${originalPrice} DH</span></div><button class="sc-btn" onclick="addToCart(${p.id}, '${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.image_url}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Add to Cart</button></div></div>`;
-            });
+            try {
+                const res = await fetch(`${API_BASE}/products/?include_descendants=true&page=1`);
+                const data = await res.json();
+                const allProducts = data.results;
+                const shuffled = allProducts.sort(() => 0.5 - Math.random()).slice(0, 5);
+                const track = document.getElementById('showcaseTrack');
+                track.innerHTML = '';
+                shuffled.forEach(p => {
+                    const discount = Math.floor(Math.random() * 25) + 5;
+                    const originalPrice = (p.price / (1 - discount / 100)).toFixed(0);
+                    track.innerHTML += `
+          <a href="product.html?id=${p.id}" class="showcase-card">
+            <div class="sc-img-wrapper">
+              <span class="sc-badge">-${discount}%</span>
+              <button class="wishlist-btn" onclick="toggleWishlist(${p.id}, '${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.image_url}', this); event.preventDefault(); event.stopPropagation();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <img src="${p.image_url || 'https://via.placeholder.com/300'}" alt="${p.name}">
+            </div>
+            <div class="sc-info">
+              <span class="sc-cat">${p.category_name || 'Market'}</span>
+              <h4>${p.name}</h4>
+              <div class="sc-price">${p.price} DH <span>${originalPrice} DH</span></div>
+              <button class="sc-btn" onclick="event.preventDefault(); addToCart(${p.id}, '${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.image_url}'); event.stopPropagation();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Add to Cart
+              </button>
+            </div>
+          </a>`;
+                });
+            } catch (error) {
+                console.error("Error loading best sellers:", error);
+            }
+        }
+
+        function getCategoryEmoji(name) {
+            const n = name.toLowerCase();
+            if (n.includes('fumoir') || n.includes('smok') || n.includes('charcuterie')) return '🥓';
+            if (n.includes('epicerie') || n.includes('grocery') || n.includes('food') || n.includes('alimentation')) return '🥫';
+            if (n.includes('frais') || n.includes('fresh') || n.includes('produce')) return '🥬';
+            if (n.includes('fruit') || n.includes('legume')) return '🥦';
+            if (n.includes('sec')) return '🥜';
+            if (n.includes('viande') || n.includes('meat') || n.includes('boucherie')) return '🥩';
+            if (n.includes('poisson') || n.includes('fish') || n.includes('seafood')) return '🐟';
+            if (n.includes('boulangerie') || n.includes('bread') || n.includes('bakery') || n.includes('patisserie')) return '🥐';
+            if (n.includes('laitier') || n.includes('dairy') || n.includes('fromage')) return '🧀';
+            if (n.includes('glaces') || n.includes('ice') || n.includes('cream') || n.includes('surgel')) return '🧊';
+            if (n.includes('boissons') || n.includes('drink') || n.includes('beverage') || n.includes('eau')) return '🥤';
+            if (n.includes('cafe') || n.includes('the') || n.includes('coffee')) return '☕';
+            if (n.includes('chocolat') || n.includes('confiserie') || n.includes('sucr')) return '🍫';
+            if (n.includes('apero') || n.includes('biscuit') || n.includes('snack')) return '🥨';
+            if (n.includes('asiatique') || n.includes('asian')) return '🍜';
+            if (n.includes('friandise') || n.includes('candy') || n.includes('sweet')) return '🍬';
+            if (n.includes('hygiène') || n.includes('hygiene') || n.includes('care')) return '🧴';
+            if (n.includes('beaute') || n.includes('beauty') || n.includes('cosmetique') || n.includes('parfum')) return '💄';
+            if (n.includes('pharmacie') || n.includes('medicament') || n.includes('sant')) return '💊';
+            if (n.includes('maison') || n.includes('home') || n.includes('decor') || n.includes('cuisine')) return '🏡';
+            if (n.includes('nettoyage') || n.includes('clean') || n.includes('entretien')) return '🧹';
+            if (n.includes('electromenager') || n.includes('appliance') || n.includes('electro')) return '🔌';
+            if (n.includes('bricolage') || n.includes('jardin') || n.includes('garden') || n.includes('tool') || n.includes('quincaillerie')) return '🛠️';
+            if (n.includes('bureau') || n.includes('mobilier') || n.includes('furniture') || n.includes('office')) return '🪑';
+            if (n.includes('papeterie') || n.includes('stationery')) return '✏️';
+            if (n.includes('cadeau') || n.includes('gift') || n.includes('souvenir')) return '🎁';
+            if (n.includes('bebe') || n.includes('baby') || n.includes('enfant') || n.includes('child')) return '🧸';
+            if (n.includes('sport') || n.includes('loisir') || n.includes('leisure') || n.includes('fitness')) return '⚽';
+            if (n.includes('divertissement') || n.includes('entertainment') || n.includes('jeu') || n.includes('game')) return '🎮';
+            if (n.includes('auto') || n.includes('moto') || n.includes('car') || n.includes('vehicule')) return '🚗';
+            if (n.includes('telephone') || n.includes('phone') || n.includes('accessoire') || n.includes('mobile')) return '📱';
+            if (n.includes('multimédia') || n.includes('media') || n.includes('tech') || n.includes('electronic') || n.includes('informatique')) return '💻';
+            if (n.includes('animal') || n.includes('animaux') || n.includes('pet') || n.includes('chien') || n.includes('chat')) return '🐾';
+            if (n.includes('vetement') || n.includes('mode') || n.includes('clothing')) return '👕';
+            return '🛒';
         }
 
         async function loadCategories() {
-            const res = await fetch(`${API_BASE}/categories/`);
-            const data = await res.json();
-            const cats = data.results || data;
-            const grid = document.getElementById('categoriesGrid');
-            grid.innerHTML = '';
-            cats.slice(0, 6).forEach(cat => {
-                grid.innerHTML += `<a href="#" class="category-item"><div class="cat-content"><div class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="cat-text"><h5>${cat.name}</h5><p>Shop now</p></div></div><div class="cat-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div></a>`;
-            });
+            try {
+                const res = await fetch(`${API_BASE}/categories/`);
+                const data = await res.json();
+                const cats = data.results || data;
+                const grid = document.getElementById('categoriesGrid');
+                grid.innerHTML = '';
+                cats.slice(0, 6).forEach(cat => {
+                    const emoji = getCategoryEmoji(cat.name);
+                    grid.innerHTML += `
+          <a href="category.html?category=${cat.id}" class="category-item">
+            <div class="cat-content">
+              <div class="category-icon">${emoji}</div>
+              <div class="cat-text"><h5>${cat.name}</h5><p>Shop now</p></div>
+            </div>
+            <div class="cat-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+          </a>`;
+                });
+            } catch (error) {
+                console.error("Error loading categories:", error);
+            }
         }
 
-        const openCartBtn = document.getElementById('openCartBtn');
-        const openCartBtnSide = document.getElementById('openCartBtnSide');
-        const closeCartBtn = document.getElementById('closeCartBtn');
-        const cartDrawer = document.getElementById('cartDrawer');
-        const cartOverlay = document.getElementById('cartOverlay');
-        const openCart = () => { cartDrawer.classList.add('active'); cartOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; updateCartUI(); };
-        const closeCart = () => { cartDrawer.classList.remove('active'); cartOverlay.classList.remove('active'); document.body.style.overflow = 'auto'; };
-        openCartBtn.addEventListener('click', openCart);
-        if (openCartBtnSide) openCartBtnSide.addEventListener('click', openCart);
-        closeCartBtn.addEventListener('click', closeCart);
-        cartOverlay.addEventListener('click', closeCart);
+        // Cart Event Listeners
+        document.getElementById('openCartBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('cartDrawer').classList.add('active');
+            document.getElementById('cartOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            recalculateCart();
+        });
+        document.getElementById('openCartBtnSide').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('cartDrawer').classList.add('active');
+            document.getElementById('cartOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            recalculateCart();
+        });
+        document.getElementById('closeCartBtn').addEventListener('click', () => {
+            document.getElementById('cartDrawer').classList.remove('active');
+            document.getElementById('cartOverlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        document.getElementById('cartOverlay').addEventListener('click', () => {
+            document.getElementById('cartDrawer').classList.remove('active');
+            document.getElementById('cartOverlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('cartDrawer').classList.remove('active');
+                document.getElementById('cartOverlay').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
 
+        // Infinite Slider Logic
         const showcaseTrack = document.getElementById('showcaseTrack');
         let currentIndex = 0; let sliderInterval;
         function startSlider() {
             const cards = Array.from(showcaseTrack.children);
+            if (cards.length === 0) return;
             cards.slice(0, 5).forEach(card => showcaseTrack.appendChild(card.cloneNode(true)));
             function getCardWidth() { return (showcaseTrack.children[0].getBoundingClientRect().width) + 24; }
-            function slide() { currentIndex++; showcaseTrack.style.transition = 'transform 0.8s cubic-bezier(0.65, 0, 0.35, 1)'; showcaseTrack.style.transform = `translateX(-${currentIndex * getCardWidth()}px)`; if (currentIndex >= cards.length) { setTimeout(() => { showcaseTrack.style.transition = 'none'; currentIndex = 0; showcaseTrack.style.transform = 'translateX(0)'; }, 800); } }
+            function slide() {
+                currentIndex++;
+                showcaseTrack.style.transition = 'transform 0.8s cubic-bezier(0.65, 0, 0.35, 1)';
+                showcaseTrack.style.transform = `translateX(-${currentIndex * getCardWidth()}px)`;
+                if (currentIndex >= cards.length) {
+                    setTimeout(() => {
+                        showcaseTrack.style.transition = 'none';
+                        currentIndex = 0;
+                        showcaseTrack.style.transform = 'translateX(0)';
+                    }, 800);
+                }
+            }
             sliderInterval = setInterval(slide, 3000);
             const viewport = document.getElementById('showcaseViewport');
             viewport.addEventListener('mouseenter', () => clearInterval(sliderInterval));
             viewport.addEventListener('mouseleave', () => { clearInterval(sliderInterval); sliderInterval = setInterval(slide, 3000); });
         }
 
+        // Scroll Progress Logic
         const progressArc = document.getElementById('progressArc');
         const progressText = document.getElementById('progressText');
         const circumference = 2 * Math.PI * 50;
-        function updateScrollCircle() { let scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100; if (isNaN(scrollPercent) || scrollPercent < 0) scrollPercent = 0; if (scrollPercent > 100) scrollPercent = 100; progressArc.style.strokeDashoffset = circumference - (scrollPercent / 100) * circumference; progressText.textContent = Math.round(scrollPercent) + '%'; }
+        function updateScrollCircle() {
+            let scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            if (isNaN(scrollPercent) || scrollPercent < 0) scrollPercent = 0;
+            if (scrollPercent > 100) scrollPercent = 100;
+            progressArc.style.strokeDashoffset = circumference - (scrollPercent / 100) * circumference;
+            progressText.textContent = Math.round(scrollPercent) + '%';
+        }
         window.addEventListener('scroll', updateScrollCircle, { passive: true });
 
-        updateCartUI();
+        // Initial Load
+        recalculateCart();
         loadBestSellers().then(() => startSlider());
         loadCategories();
     </script>
